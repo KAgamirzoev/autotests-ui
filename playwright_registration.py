@@ -3,6 +3,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(headless=False)
     page = browser.new_page()
     page.goto("https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration")
+    
     reg_email=page.get_by_test_id("registration-form-email-input").locator('input')
     reg_email.fill("user.name@gmail.com")
     
@@ -15,5 +16,6 @@ with sync_playwright() as playwright:
     reg_button_reg=page.get_by_test_id("registration-page-registration-button")
     reg_button_reg.click()
 
-    text_dashbord=page.get_by_test_id("dashboard-toolbar-title-text")
-    expect(text_dashbord).to_have_text("Dashboard")
+    dashboard_title=page.get_by_test_id("dashboard-toolbar-title-text")
+    expect(dashboard_title).to_be_visible()
+    expect(dashboard_title).to_have_text("Dashboard")
