@@ -18,3 +18,4 @@ def test_successful_registration(
         email=email, username=username, password=password
     )
     registration_page.click_registration_button()
+    

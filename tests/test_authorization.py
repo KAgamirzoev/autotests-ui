@@ -7,6 +7,9 @@ import pytest
     ("user.name@gmail.com", "password"),
     ("user.name@gmail.com", "  "),
     ("  ", "password")])
+
+
+
 def test_wrong_email_or_password_authorization(email: str, password: str):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=False)

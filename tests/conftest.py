@@ -3,6 +3,8 @@ from collections.abc import Iterator
 from playwright.sync_api import Page, Playwright, sync_playwright
 
 @pytest.fixture(scope='session')
+
+
 def initialize_browser_state():
     base_url = "https://nikita-filonov.github.io/qa-automation-engineer-ui-course"
     state_path = "browser-state.json"
